@@ -30,7 +30,7 @@
 
   // ---- Scroll reveal ----
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var reveals = document.querySelectorAll('.sec-body, .duo, .pillars, .cats, .flow, .contact-wrap');
+  var reveals = document.querySelectorAll('.sec-body, .duo, .pillars, .cats, .flow, .barriers, .punch, .cta-band, .contact-wrap');
   if (!reduce && 'IntersectionObserver' in window) {
     reveals.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
