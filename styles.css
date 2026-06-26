@@ -77,7 +77,8 @@ body.lang-ko{font-family:var(--sans);}
   border-bottom:.5px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;}
-.brand-mark{height:38px;width:auto;mix-blend-mode:multiply;}
+.brand-mark{display:inline-flex;color:var(--navy);}
+.brand-mark svg{height:40px;width:auto;}
 .brand-text{display:flex;flex-direction:column;line-height:1.05;}
 .brand-name{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--navy);letter-spacing:.01em;}
 .brand-sub{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-ghost);}
@@ -208,6 +209,18 @@ body.lang-ko .sec-lead{font-style:normal;font-family:var(--sans);font-size:1.02r
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
 .step-n{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--white);background:var(--navy);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;}
 
+/* reach list */
+.reach-list{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem;}
+.reach-item{
+  font-family:var(--serif);font-size:1.25rem;color:var(--navy);
+  padding:.55rem 1.4rem;border:.5px solid var(--line);border-radius:2px;background:var(--white);
+}
+.reach-item.reach-next{color:var(--gold);border-color:var(--gold);background:transparent;font-style:italic;}
+
+/* category row */
+.cat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.cat-row .cat{border-top:3px solid var(--gold);border-radius:0 0 3px 3px;}
+
 /* bios */
 .bio{background:var(--white);border:.5px solid var(--line);border-left:3px solid var(--navy);padding:2rem;border-radius:0 3px 3px 0;}
 
@@ -239,7 +252,8 @@ body.lang-ko .sec-lead{font-style:normal;font-family:var(--sans);font-size:1.02r
 .site-footer{background:var(--navy);color:rgba(255,255,255,.6);padding:clamp(2.5rem,5vw,3.5rem) 0;}
 .footer-inner{display:flex;flex-direction:column;gap:1.4rem;align-items:flex-start;}
 .footer-brand{display:flex;align-items:center;gap:12px;}
-.footer-mark{height:34px;width:auto;filter:invert(1) brightness(1.6);mix-blend-mode:screen;}
+.footer-mark{display:inline-flex;color:var(--white);}
+.footer-mark svg{height:36px;width:auto;}
 .footer-brand .brand-name{color:var(--white);font-size:1.15rem;}
 .footer-nav{display:flex;gap:1.6rem;flex-wrap:wrap;}
 .footer-nav a{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s;}

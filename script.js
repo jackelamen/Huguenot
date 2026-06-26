@@ -43,7 +43,7 @@
 
   // ---- Scroll reveal ----
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var reveals = document.querySelectorAll('.sec-head, .grid-2, .grid-3, .grid-4, .markets-table, .us-note, .steps, .contact-grid, .hero-figures');
+  var reveals = document.querySelectorAll('.sec-head, .grid-2, .grid-3, .reach-list, .cat-row, .steps, .contact-grid');
   if (!reduce && 'IntersectionObserver' in window) {
     reveals.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
