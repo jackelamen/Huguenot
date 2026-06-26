@@ -194,6 +194,61 @@ body.lang-ko .en{display:none !important;}
 .form-note{font-family:var(--mono);font-size:.78rem;color:var(--accent);line-height:1.5;border-top:1px solid var(--line);padding-top:1rem;}
 .form-note em{color:var(--mute);}
 
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;z-index:200;transition:transform .08s linear;will-change:transform;}
+
+/* ============ THE BRIDGE / JOURNEY ============ */
+.journey{background:var(--ink);color:var(--paper);border-bottom:1px solid var(--ink);}
+.journey-track{position:relative;}
+.journey-pin{padding:clamp(3.5rem,8vw,6.5rem) var(--pad);}
+.journey-head{display:flex;align-items:center;gap:1rem;margin-bottom:clamp(2rem,5vw,3.5rem);}
+.journey-head .sec-kick{color:rgba(255,255,255,.55);}
+.journey-head .sec-kick::before{background:var(--paper);}
+
+.stages{position:relative;}
+.stage{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1;
+  font-size:clamp(2rem,6vw,5rem);margin:0 0 .4rem;}
+.stage .dot{color:var(--accent);}
+
+.route{position:relative;margin-top:clamp(3rem,7vw,5.5rem);height:120px;}
+.route-base{position:absolute;left:0;right:0;top:18px;height:2px;background:rgba(255,255,255,.16);}
+.route-fill{position:absolute;left:0;top:18px;height:2px;width:100%;background:var(--accent);transform-origin:left;}
+.route-pin{display:none;position:absolute;top:18px;left:0;width:15px;height:15px;border-radius:50%;
+  background:var(--accent);transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(240,52,26,.22);}
+.stops{position:relative;list-style:none;height:100%;}
+.stop{position:absolute;top:0;left:calc(var(--at) * 100%);max-width:42%;}
+.stop:first-child{transform:translateX(0);}
+.stop:nth-child(2){transform:translateX(-50%);text-align:center;}
+.stop:last-child{transform:translateX(-100%);text-align:right;}
+.stop-dot{display:block;width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.3);
+  margin-bottom:14px;position:relative;transition:background .3s,box-shadow .3s;}
+.stop:nth-child(2) .stop-dot{margin-left:auto;margin-right:auto;}
+.stop:last-child .stop-dot{margin-left:auto;}
+.stop-name{font-family:var(--display);font-weight:700;font-size:clamp(1rem,1.8vw,1.4rem);display:block;}
+.stop-sub{font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;color:rgba(255,255,255,.45);display:block;margin-top:.5rem;line-height:1.5;}
+.journey-hint{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-top:clamp(2.5rem,6vw,4rem);display:flex;align-items:center;gap:12px;}
+.hint-line{width:34px;height:1px;background:var(--accent);}
+/* static fallback (no motion / mobile): show the route complete */
+.journey:not(.motion-on) .stop-dot{background:var(--accent);}
+.journey:not(.motion-on) .journey-hint{display:none;}
+
+/* motion-enabled (desktop, motion allowed) */
+.journey.motion-on .journey-track{height:360vh;}
+.journey.motion-on .journey-pin{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
+.journey.motion-on .stages{height:clamp(3rem,7vw,5.5rem);}
+.journey.motion-on .stage{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateY(26px);
+  transition:opacity .5s ease,transform .5s ease;}
+.journey.motion-on .stage.on{opacity:1;transform:none;}
+.journey.motion-on .route-fill{transform:scaleX(var(--p,0));}
+.journey.motion-on .route-pin{display:block;left:calc(var(--p,0) * 100%);}
+.journey.motion-on .stop{opacity:.32;transition:opacity .35s ease;}
+.journey.motion-on .stop.on{opacity:1;}
+.journey.motion-on .stop.on .stop-dot{background:var(--accent);box-shadow:0 0 0 5px rgba(240,52,26,.18);}
+.journey.motion-on .journey-hint{opacity:.55;transition:opacity .3s;}
+.journey.motion-on.done .journey-hint{opacity:0;}
+
 /* ============ CTA BAND ============ */
 .cta-band{background:var(--ink);color:var(--paper);padding:clamp(3.5rem,8vw,7rem) var(--pad);border-bottom:1px solid var(--ink);}
 .cta-kick{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem;}
