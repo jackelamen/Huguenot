@@ -38,6 +38,25 @@ body{
 }
 .container{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
 
+/* sticky-header anchor offset */
+section[id],[id]{scroll-margin-top:calc(var(--header-h) + 12px);}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* keyboard focus */
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+/* active nav state */
+.main-nav a.current{color:var(--gold);}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+
 /* ---- language switching ----
    Hide only the inactive language with body-scoped, high-specificity rules so
    each shown element keeps its own natural display (block/inline/flex/etc.). */
