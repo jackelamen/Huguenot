@@ -54,13 +54,50 @@
   }
   enableRoute();
 
-  // ---- thread progress ----
+  // ---- thread progress (needle & thread tracker) ----
   var root = document.documentElement;
+  var threadEl = document.querySelector('.thread');
+  var nodesWrap = threadEl ? threadEl.querySelector('.thread-nodes') : null;
+  var label = threadEl ? threadEl.querySelector('.thread-label') : null;
+  var acts = ['open', 'truth', 'tension', 'turn', 'route', 'how', 'close']
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  var nodes = [];
+
+  function buildNodes() {
+    if (!nodesWrap || nodes.length) return;
+    acts.forEach(function () {
+      var n = document.createElement('span');
+      n.className = 'thread-node';
+      nodesWrap.appendChild(n);
+      nodes.push(n);
+    });
+  }
+  function placeNodes() {
+    var max = root.scrollHeight - root.clientHeight;
+    if (max <= 0) return;
+    acts.forEach(function (sec, i) {
+      var frac = Math.min(Math.max(sec.offsetTop / max, 0), 1);
+      if (nodes[i]) { nodes[i].style.top = (frac * 100) + '%'; nodes[i].dataset.frac = frac; }
+    });
+  }
+  buildNodes();
+  placeNodes();
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
   function thread() {
     var max = root.scrollHeight - root.clientHeight;
     var sc = window.scrollY || root.scrollTop || 0;
     var p = max > 0 ? sc / max : 0;
     root.style.setProperty('--p', p.toFixed(4));
+    nodes.forEach(function (n) { n.classList.toggle('on', p >= (parseFloat(n.dataset.frac) || 0) - 0.005); });
+    if (label) {
+      var mid = sc + root.clientHeight * 0.42;
+      var active = 1;
+      acts.forEach(function (sec, i) { if (sec.offsetTop <= mid) active = i + 1; });
+      label.textContent = pad(active) + ' / ' + pad(acts.length);
+    }
   }
 
   var ticking = false;
@@ -74,7 +111,8 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { enableRoute(); onScroll(); });
+  window.addEventListener('resize', function () { enableRoute(); placeNodes(); onScroll(); });
+  window.addEventListener('load', function () { placeNodes(); onScroll(); });
   onScroll();
 
   // ---- demo form ----
