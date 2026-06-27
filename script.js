@@ -90,6 +90,10 @@
     var p = max > 0 ? sc / max : 0;
     root.style.setProperty('--p', p.toFixed(4));
     nodes.forEach(function (n) { n.classList.toggle('on', p >= (parseFloat(n.dataset.frac) || 0) - 0.005); });
+    if (route) {
+      var rr = route.getBoundingClientRect();
+      body.classList.toggle('at-route', rr.top <= 2 && rr.bottom >= window.innerHeight * 0.55);
+    }
     if (label) {
       var mid = sc + root.clientHeight * 0.42;
       var active = 1;

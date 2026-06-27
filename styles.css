@@ -19,6 +19,8 @@
 
   --pad:clamp(1.4rem,6vw,7rem);
   --hd:70px;
+  --fade:#efe9dd;
+  --hd-ink:#1b1712;
 }
 
 /* journey themes */
@@ -54,11 +56,15 @@ body.lang-ko .en{display:none !important;}
   display:none;}
 @media(min-width:1180px){.thread-label{display:block;}}
 
+/* ---------- top fade scrim (content dissolves under the header) ---------- */
+.topfade{position:fixed;top:0;left:0;right:0;height:calc(var(--hd) + 38px);z-index:35;pointer-events:none;
+  background:linear-gradient(to bottom,var(--fade) 48%,transparent);}
+
 /* ---------- header ---------- */
 .hd{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-  padding:1.4rem var(--pad);mix-blend-mode:normal;}
-.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.18rem;font-weight:500;}
-.mark svg{height:24px;width:auto;color:var(--ink);}
+  padding:1.4rem var(--pad);color:var(--hd-ink);transition:color .45s ease;}
+.mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.18rem;font-weight:500;color:inherit;}
+.mark svg{height:24px;width:auto;color:currentColor;}
 .hd-r{display:flex;align-items:center;gap:1.6rem;}
 .lang{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mute);}
 .lang button{background:none;border:none;font:inherit;color:var(--mute);cursor:pointer;padding:0;letter-spacing:.04em;}
@@ -66,6 +72,16 @@ body.lang-ko .en{display:none !important;}
 .lang button:hover{color:var(--accent);}
 .hd-cta{font-size:.84rem;letter-spacing:.02em;border-bottom:1px solid var(--accent);padding-bottom:2px;}
 .hd-cta:hover{color:var(--accent);}
+
+/* dark scene: flip scrim + header to light (route is the only dark act) */
+body.at-route{--fade:var(--ink-deep);--hd-ink:var(--paper);}
+body.at-route .jswitch a{color:rgba(239,233,221,.62);}
+body.at-route .jswitch a.cur{color:var(--paper);}
+body.at-route .jswitch span,body.at-route .lang span{color:rgba(239,233,221,.4);}
+body.at-route .lang button{color:rgba(239,233,221,.62);}
+body.at-route .lang button.active{color:var(--paper);}
+body.at-route .hd-cta{color:var(--paper);}
+.hd .jswitch a,.hd .lang button,.hd-cta{transition:color .45s ease;}
 
 /* journey switch (in-page) */
 .jswitch{display:flex;align-items:center;gap:7px;font-size:.74rem;letter-spacing:.02em;color:var(--mute);}
