@@ -59,9 +59,7 @@
   var threadEl = document.querySelector('.thread');
   var nodesWrap = threadEl ? threadEl.querySelector('.thread-nodes') : null;
   var label = threadEl ? threadEl.querySelector('.thread-label') : null;
-  var acts = ['open', 'truth', 'tension', 'turn', 'route', 'how', 'close']
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
+  var acts = Array.prototype.slice.call(document.querySelectorAll('[data-act]'));
   var nodes = [];
 
   function buildNodes() {
