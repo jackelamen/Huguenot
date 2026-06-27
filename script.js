@@ -91,8 +91,10 @@
     root.style.setProperty('--p', p.toFixed(4));
     nodes.forEach(function (n) { n.classList.toggle('on', p >= (parseFloat(n.dataset.frac) || 0) - 0.005); });
     if (route) {
+      // dark header-mode is on exactly while the dark route scene sits behind
+      // the header band (top ~100px) — so it flips only as the backdrop changes.
       var rr = route.getBoundingClientRect();
-      body.classList.toggle('at-route', rr.top <= 2 && rr.bottom >= window.innerHeight * 0.55);
+      body.classList.toggle('at-route', rr.top <= 100 && rr.bottom > 100);
     }
     if (label) {
       var mid = sc + root.clientHeight * 0.42;

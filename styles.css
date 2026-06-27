@@ -62,7 +62,7 @@ body.lang-ko .en{display:none !important;}
 
 /* ---------- header ---------- */
 .hd{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
-  padding:1.4rem var(--pad);color:var(--hd-ink);transition:color .45s ease;}
+  padding:1.4rem var(--pad);color:var(--hd-ink);transition:color .6s ease;}
 .mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.18rem;font-weight:500;color:inherit;}
 .mark svg{height:24px;width:auto;color:currentColor;}
 .hd-r{display:flex;align-items:center;gap:1.6rem;}
@@ -81,7 +81,7 @@ body.at-route .jswitch span,body.at-route .lang span{color:rgba(239,233,221,.4);
 body.at-route .lang button{color:rgba(239,233,221,.62);}
 body.at-route .lang button.active{color:var(--paper);}
 body.at-route .hd-cta{color:var(--paper);}
-.hd .jswitch a,.hd .lang button,.hd-cta{transition:color .45s ease;}
+.hd .jswitch a,.hd .lang button,.hd-cta{transition:color .6s ease;}
 
 /* journey switch (in-page) */
 .jswitch{display:flex;align-items:center;gap:7px;font-size:.74rem;letter-spacing:.02em;color:var(--mute);}
